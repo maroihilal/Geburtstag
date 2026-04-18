@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Happy 23rd Birthday - Ultimate Celebration ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #1a0b12 0%, #2d1422 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f9e6ef;
+            scroll-behavior: smooth;
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.2rem;
+            opacity: 0.6;
+            z-index: 999;
+            animation: floatUp 8s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        .site-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 24px 60px;
+        }
+
+        .chapter {
+            background: rgba(45, 20, 34, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 64px;
+            padding: 3rem 2rem;
+            margin-bottom: 70px;
+            border: 1px solid rgba(255, 160, 190, 0.3);
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FFB7C5, #FF8AAE, #FF6B8F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ffcddc;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .countdown-card {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 25px 20px;
+            min-width: 130px;
+            text-align: center;
+            border: 1px solid #ffa5c2;
+        }
+
+        .countdown-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD1DF, #FFA0BC);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .birthday-message {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #FFB7C5;
+        }
+
+        button {
+            background: linear-gradient(100deg, #FF8AAE, #FF5C82);
+            border: none;
+            padding: 14px 36px;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Poppins', sans-serif;
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 92, 130, 0.4);
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .reason-card {
+            background: rgba(255,215,225,0.1);
+            border-radius: 32px;
+            padding: 20px 18px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 140, 170, 0.4);
+            cursor: pointer;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 140, 170, 0.2);
+        }
+
+        .reason-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFC0D0, #FF7B9E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .candle-game {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .candle {
+            font-size: 3rem;
+            cursor: pointer;
+            transition: 0.1s;
+            filter: drop-shadow(0 0 5px orange);
+        }
+
+        .candle:hover {
+            transform: scale(1.1);
+        }
+
+        .candle.extinguished {
+            opacity: 0.3;
+            filter: none;
+        }
+
+        .photo-slider {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 30px;
+        }
+
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slider-container img {
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 30px;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 50%;
+        }
+
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+
+        .balloon-pop {
+            display: inline-block;
+            font-size: 2.5rem;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.1s;
+        }
+
+        .balloon-pop:active {
+            transform: scale(0.9);
+        }
+
+        .fortune-card, .wish-card, .gratitude-item {
+            background: rgba(255,215,225,0.15);
+            border-radius: 30px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .hidden-surprise {
+            margin-top: 30px;
+            background: #3e1f30;
+            padding: 25px;
+            border-radius: 60px;
+            display: none;
+            animation: fadeSlide 0.6s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .firework-btn {
+            background: linear-gradient(100deg, #FFD700, #FFA500);
+            font-size: 1.3rem;
+            padding: 15px 40px;
+        }
+
+        /* Music control button */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 50px;
+            padding: 10px 18px;
+            z-index: 1000;
+            cursor: pointer;
+            font-size: 1.2rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid #FF8AAE;
+        }
+
+        .music-control:hover {
+            background: #FF5C82;
+        }
+
+        @media (max-width: 700px) {
+            .chapter { padding: 2rem 1.2rem; }
+            .chapter-title { font-size: 2.2rem; }
+            .countdown-number { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="floatingContainer"></div>
+
+<!-- Happy Birthday Music - Using a reliable Happy Birthday MP3 -->
+<!-- Hidden YouTube player for Happy Birthday song -->
+<div id="youtubePlayer" style="display: none;">
+    <iframe id="birthdayVideo" width="0" height="0" src="https://www.youtube.com/embed/fD6GwPkZvZc?autoplay=0&loop=1&playlist=fD6GwPkZvZc" frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<div class="music-control" id="musicControlBtn">
+    <i class="fas fa-music"></i> 🎵 Happy Birthday 🎵
+</div>
+<!-- Music control button -->
+<div class="music-control" id="musicControlBtn">
+    <i class="fas fa-music"></i> 🎵 Happy Birthday 🎵
+</div>
+
+<div class="site-wrapper">
+    <!-- COUNTDOWN SECTION -->
+    <div id="countdownSection" class="chapter">
+        <h1 class="chapter-title">🎈 Countdown to 23 🎈</h1>
+        <p class="sub">The magic is building up for your special day! ✨</p>
+        <div class="countdown-grid">
+            <div class="countdown-card"><div class="countdown-number" id="days">00</div><div class="countdown-label">Days</div></div>
+            <div class="countdown-card"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Hours</div></div>
+            <div class="countdown-card"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Minutes</div></div>
+            <div class="countdown-card"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Seconds</div></div>
+        </div>
+        <div class="birthday-message" id="birthdayCountdownMsg">💖 The magic is loading... 💖</div>
+        <button id="startCelebrationBtn"><i class="fas fa-party-horn"></i> Start Celebration →</button>
+    </div>
+
+    <!-- BALLOON POP SECTION -->
+    <div id="balloonSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">🎈 Pop Some Balloons! 🎈</h2>
+        <p class="sub">Click each balloon to pop it — each pop releases confetti! (23 balloons for 23 years)</p>
+        <div id="balloonGameArea" style="text-align: center; min-height: 200px;"></div>
+        <button id="nextToCandlesBtn"><i class="fas fa-cake-candles"></i> Blow the Candles →</button>
+    </div>
+
+    <!-- CANDLE SECTION -->
+    <div id="candleSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">🕯️ Blow the Candles! 🕯️</h2>
+        <p class="sub">Click each candle to blow it out! All 23 candles for 23 years ✨</p>
+        <div id="candleGameArea" class="candle-game"></div>
+        <div id="candleMessage"></div>
+        <button id="nextToPhotosBtn">📸 View Memory Gallery →</button>
+    </div>
+
+    <!-- PHOTO GALLERY -->
+    <div id="photoSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">📸 10 Beautiful Memories 📸</h2>
+        <div class="photo-slider">
+            <div class="slider-container" id="photoSlider"></div>
+            <button class="slider-btn prev" id="prevPhoto">❮</button>
+            <button class="slider-btn next" id="nextPhoto">❯</button>
+        </div>
+        <button id="nextToReasonsBtn" style="margin-top: 30px;"><i class="fas fa-star"></i> 23 Reasons →</button>
+    </div>
+
+    <!-- 23 REASONS -->
+    <div id="reasonsSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">✨ 23 Reasons You're Amazing ✨</h2>
+        <div class="reasons-grid" id="reasonsGrid"></div>
+        <button id="nextToWishesBtn"><i class="fas fa-heart"></i> Birthday Wishes →</button>
+    </div>
+
+    <!-- WISHES -->
+    <div id="wishesSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">💌 Birthday Wishes for You 💌</h2>
+        <div id="wishesContainer"></div>
+        <button id="nextToFortuneBtn"><i class="fas fa-crystal-ball"></i> Your Fortune for 23 →</button>
+    </div>
+
+    <!-- FORTUNE -->
+    <div id="fortuneSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">🔮 What 23 Has in Store for You 🔮</h2>
+        <div id="fortuneDisplay" class="fortune-card">
+            <i class="fas fa-moon" style="font-size: 3rem;"></i>
+            <p id="fortuneText" style="margin-top: 20px; font-size: 1.2rem;">Click to reveal your fortune ✨</p>
+            <button id="revealFortuneBtn"><i class="fas fa-sparkles"></i> Reveal Fortune</button>
+        </div>
+        <button id="nextToGratitudeBtn"><i class="fas fa-jar"></i> Gratitude Jar →</button>
+    </div>
+
+    <!-- GRATITUDE JAR -->
+    <div id="gratitudeSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">🫙 The Gratitude Jar 🫙</h2>
+        <p class="sub">Click each heart to read a sweet note</p>
+        <div id="gratitudeJar" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;"></div>
+        <button id="nextToFinalBtn"><i class="fas fa-gift"></i> Final Surprise →</button>
+    </div>
+
+    <!-- FINAL SURPRISE WITH WORKING FIREWORKS -->
+    <div id="finalSection" class="chapter" style="display: none;">
+        <h2 class="chapter-title">🎁 The Grand Finale 🎁</h2>
+        <div class="surprise-box" style="text-align: center;">
+            <div id="giftBoxTrigger" style="font-size: 5rem; cursor: pointer; display: inline-block;">🎁✨</div>
+            <p style="margin-top: 10px;">Click the gift for your final message 💌</p>
+            <div id="hiddenMessage" class="hidden-surprise">
+                <i class="fas fa-envelope-open-text" style="font-size: 2.5rem; color: #FFB7C5;"></i>
+                <div class="final-message-text" style="margin-top: 20px; font-size: 1.3rem;">
+                    🎂 <strong>Happy 23rd Birthday, my beautiful best friend!</strong> 🎂<br><br>
+                    You are the sunshine in my cloudy days, the laughter in my silence, and the kindest soul I know. 
+                    At 23, the world is yours — keep dreaming big, loving hard, and being incredible.<br><br>
+                    This journey through 23 reasons, popping balloons, blowing candles, and memories — 
+                    all of it is a tiny reflection of how much you mean to me.<br><br>
+                    <span style="font-size: 1.8rem;">🌟 You are magic. 🌟</span><br><br>
+                    — Your person, always. 💖
+                </div>
+                <button id="fireworksBtn" class="firework-btn"><i class="fas fa-fire"></i> 🎆 LAUNCH FIREWORKS! 🎆</button>
+            </div>
+        </div>
+        <footer style="margin-top: 30px; text-align: center;">Made with infinite love & glitter ✨ | Happy 23rd Birthday! 🎂</footer>
+    </div>
+</div>
+
+<script>
+
+    // ========== HAPPY BIRTHDAY MUSIC ==========
+   // ========== HAPPY BIRTHDAY MUSIC (YouTube) ==========
+let musicStarted = false;
+const musicIframe = document.getElementById('birthdayVideo');
+let musicPlayer = null;
+
+function startMusic() {
+    if (!musicStarted) {
+        // Reload the iframe to play
+        const iframe = document.getElementById('birthdayVideo');
+        iframe.src = "https://www.youtube.com/embed/fD6GwPkZvZc?autoplay=1&loop=1&playlist=fD6GwPkZvZc";
+        musicStarted = true;
+        document.getElementById('musicControlBtn').innerHTML = '<i class="fas fa-music"></i> 🎵 Playing Happy Birthday 🎵';
+    }
+}
+
+const musicControlBtn = document.getElementById('musicControlBtn');
+let isPlaying = false;
+
+musicControlBtn.onclick = () => {
+    const iframe = document.getElementById('birthdayVideo');
+    if (!isPlaying) {
+        iframe.src = "https://www.youtube.com/embed/fD6GwPkZvZc?autoplay=1&loop=1&playlist=fD6GwPkZvZc";
+        isPlaying = true;
+        musicControlBtn.innerHTML = '<i class="fas fa-music"></i> 🎵 Playing... Click to Pause';
+    } else {
+        iframe.src = "https://www.youtube.com/embed/fD6GwPkZvZc?autoplay=0&loop=1&playlist=fD6GwPkZvZc";
+        isPlaying = false;
+        musicControlBtn.innerHTML = '<i class="fas fa-music"></i> 🎵 Paused - Click to Play';
+    }
+};
+
+document.body.addEventListener('click', function initMusic() {
+    startMusic();
+}, { once: true });
+    // Music control button
+    const musicControlBtn = document.getElementById('musicControlBtn');
+    musicControlBtn.onclick = () => {
+        if (musicStarted) {
+            music.pause();
+            musicStarted = false;
+            musicControlBtn.innerHTML = '<i class="fas fa-music"></i> 🔇 Music Paused';
+            musicControlBtn.style.opacity = '0.7';
+        } else {
+            music.play().then(() => {
+                musicStarted = true;
+                musicControlBtn.innerHTML = '<i class="fas fa-music"></i> 🎵 Happy Birthday 🎵';
+                musicControlBtn.style.opacity = '1';
+            }).catch(e => console.log("Play error"));
+        }
+    };
+    
+    // Auto-start on first click anywhere
+    document.body.addEventListener('click', function initMusic() {
+        startMusic();
+    }, { once: true });
+
+    // ========== COUNTDOWN (April 18) ==========
+    function getBirthdayTarget() {
+        let now = new Date();
+        let birthday = new Date(now.getFullYear(), 3, 18);
+        if (now > birthday) birthday = new Date(now.getFullYear() + 1, 3, 18);
+        return birthday;
+    }
+
+    function updateCountdown() {
+        const target = getBirthdayTarget();
+        const diff = target - new Date();
+        if (diff <= 0) {
+            document.getElementById('days').innerText = "00";
+            document.getElementById('hours').innerText = "00";
+            document.getElementById('minutes').innerText = "00";
+            document.getElementById('seconds').innerText = "00";
+            document.getElementById('birthdayCountdownMsg').innerHTML = "🎉 IT'S YOUR BIRTHDAY! YOU ARE 23! 🎉";
+            canvasConfetti({ particleCount: 300, spread: 100 });
+            return;
+        }
+        document.getElementById('days').innerText = Math.floor(diff / 86400000);
+        document.getElementById('hours').innerText = Math.floor((diff % 86400000) / 3600000);
+        document.getElementById('minutes').innerText = Math.floor((diff % 3600000) / 60000);
+        document.getElementById('seconds').innerText = Math.floor((diff % 60000) / 1000);
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ========== FLOATING ELEMENTS ==========
+    function createFloating() {
+        const container = document.getElementById('floatingContainer');
+        const el = document.createElement('div');
+        el.classList.add('floating-heart');
+        const icons = ['❤️', '💖', '🎈', '🌸', '✨', '🎂', '💕', '⭐', '🐱', '🌷', '🎆', '💗'];
+        el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        el.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 8000);
+    }
+    setInterval(createFloating, 700);
+
+    // ========== SECTION NAVIGATION ==========
+    const sections = ['countdownSection', 'balloonSection', 'candleSection', 'photoSection', 'reasonsSection', 'wishesSection', 'fortuneSection', 'gratitudeSection', 'finalSection'];
+    let currentSection = 0;
+
+    function showSection(index) {
+        sections.forEach((sec, i) => {
+            const el = document.getElementById(sec);
+            if (el) el.style.display = i === index ? 'block' : 'none';
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('startCelebrationBtn').onclick = () => { showSection(1); generateBalloons(); };
+    document.getElementById('nextToCandlesBtn').onclick = () => { showSection(2); generateCandles(); };
+    document.getElementById('nextToPhotosBtn').onclick = () => { showSection(3); initPhotoSlider(); };
+    document.getElementById('nextToReasonsBtn').onclick = () => { showSection(4); generateReasons(); };
+    document.getElementById('nextToWishesBtn').onclick = () => { showSection(5); generateWishes(); };
+    document.getElementById('nextToFortuneBtn').onclick = () => { showSection(6); };
+    document.getElementById('nextToGratitudeBtn').onclick = () => { showSection(7); generateGratitudeJar(); };
+    document.getElementById('nextToFinalBtn').onclick = () => { showSection(8); };
+
+    // ========== BALLOON POP ==========
+    function generateBalloons() {
+        const area = document.getElementById('balloonGameArea');
+        area.innerHTML = '';
+        for (let i = 0; i < 23; i++) {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon-pop';
+            balloon.innerHTML = '🎈';
+            balloon.onclick = () => {
+                balloon.style.transform = 'scale(0)';
+                setTimeout(() => balloon.remove(), 100);
+                canvasConfetti({ particleCount: 30, spread: 40, origin: { y: 0.7 } });
+            };
+            area.appendChild(balloon);
+        }
+    }
+
+    // ========== CANDLES ==========
+    let candlesRemaining = 23;
+    function generateCandles() {
+        const area = document.getElementById('candleGameArea');
+        area.innerHTML = '';
+        candlesRemaining = 23;
+        document.getElementById('candleMessage').innerHTML = '';
+        for (let i = 0; i < 23; i++) {
+            const candle = document.createElement('div');
+            candle.className = 'candle';
+            candle.innerHTML = '🕯️';
+            candle.onclick = () => {
+                if (!candle.classList.contains('extinguished')) {
+                    candle.classList.add('extinguished');
+                    candle.innerHTML = '💨';
+                    candlesRemaining--;
+                    canvasConfetti({ particleCount: 20, spread: 30 });
+                    if (candlesRemaining === 0) {
+                        document.getElementById('candleMessage').innerHTML = '<div style="margin-top:20px;font-size:1.5rem;animation:bounce 0.5s;">🎉 You blew all 23 candles! Happy Birthday! 🎉</div>';
+                        canvasConfetti({ particleCount: 500, spread: 120 });
+                    }
+                }
+            };
+            area.appendChild(candle);
+        }
+    }
+
+    // ========== PHOTO SLIDER ==========
+    const photoUrls = [
+        "WhatsApp Image 2026-04-18 at 10.34.14 (1).jpeg", "https://placekitten.com/500/300?image=2",
+        "https://placekitten.com/500/300?image=3", "https://placekitten.com/500/300?image=4",
+        "https://cdn.pixabay.com/photo/2015/11/16/14/43/cat-1045782_640.jpg",
+        "https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_640.jpg",
+        "https://cdn.pixabay.com/photo/2014/04/13/20/49/cat-323262_640.jpg",
+        "https://cdn.pixabay.com/photo/2016/11/29/13/18/cat-1869559_640.jpg",
+        "https://cdn.pixabay.com/photo/2018/03/28/20/13/cat-3271299_640.jpg",
+        "https://cdn.pixabay.com/photo/2019/08/19/07/48/cat-4415649_640.jpg"
+    ];
+    let slideIndex = 0;
+    function initPhotoSlider() {
+        const container = document.getElementById('photoSlider');
+        container.innerHTML = '';
+        photoUrls.forEach(url => {
+            const img = document.createElement('img');
+            img.src = url;
+            container.appendChild(img);
+        });
+        updateSlider();
+    }
+    function updateSlider() {
+        const container = document.getElementById('photoSlider');
+        container.style.transform = `translateX(-${slideIndex * 100}%)`;
+    }
+    document.getElementById('prevPhoto').onclick = () => { slideIndex = (slideIndex - 1 + photoUrls.length) % photoUrls.length; updateSlider(); };
+    document.getElementById('nextPhoto').onclick = () => { slideIndex = (slideIndex + 1) % photoUrls.length; updateSlider(); };
+
+    // ========== 23 REASONS ==========
+    const reasonsList = [
+        "Your smile lights up every room", "You have the purest heart", "You're stronger than you know",
+        "Your laugh is contagious", "You always know how to listen", "You're fiercely loyal",
+        "You make ordinary days magical", "You radiate kindness", "You never give up",
+        "Your creativity inspires me", "You're unapologetically yourself", "You bring people together",
+        "You see beauty in chaos", "You make me feel understood", "You're a true queen",
+        "You dance like nobody's watching", "You have the best taste", "You're my comfort person",
+        "You dream big and chase hard", "You make the world softer", "Your hugs heal",
+        "You're turning 23 and glowing!", "Because you exist — that's the greatest gift."
+    ];
+    function generateReasons() {
+        const grid = document.getElementById('reasonsGrid');
+        grid.innerHTML = '';
+        reasonsList.forEach((reason, i) => {
+            const card = document.createElement('div');
+            card.className = 'reason-card';
+            card.innerHTML = `<div class="reason-number">${i+1}</div><div class="reason-text">${reason}</div>`;
+            card.onclick = () => canvasConfetti({ particleCount: 50, spread: 45 });
+            grid.appendChild(card);
+        });
+    }
+
+    // ========== WISHES ==========
+    const wishes = [
+        "💖 Wishing you endless joy and laughter!", "🌟 You deserve the world and more!",
+        "🎂 May 23 be your best year yet!", "💕 So grateful to have you in my life!",
+        "✨ Keep shining bright, star girl!", "🌸 You make life more beautiful just by being in it",
+        "🎈 Cheers to 23 — let's make amazing memories!", "💫 You're a masterpiece, never forget that"
+    ];
+    function generateWishes() {
+        const container = document.getElementById('wishesContainer');
+        container.innerHTML = '';
+        wishes.forEach(wish => {
+            const div = document.createElement('div');
+            div.className = 'wish-card';
+            div.innerHTML = `<i class="fas fa-comment-dots"></i><p style="margin-top:10px;">${wish}</p>`;
+            container.appendChild(div);
+        });
+    }
+
+    // ========== FORTUNE ==========
+    const fortunes = [
+        "🌟 Amazing adventures are coming your way in 23!", "💖 A beautiful surprise is waiting for you this year",
+        "🎨 Your creativity will bring you success and happiness", "✨ Love and laughter will fill every corner of your life",
+        "🌸 This year you'll grow more than ever before", "💫 Someone is very lucky to have you in their life",
+        "🎂 23 will be your most memorable year yet!", "🌙 Follow your heart — it knows the way"
+    ];
+    document.getElementById('revealFortuneBtn').onclick = () => {
+        const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+        document.getElementById('fortuneText').innerHTML = `<i class="fas fa-star"></i> ${random} <i class="fas fa-star"></i>`;
+        canvasConfetti({ particleCount: 100, spread: 60 });
+    };
+
+    // ========== GRATITUDE JAR ==========
+    const gratitudes = [
+        "Thank you for always being there 💖", "Grateful for your endless kindness 🌸",
+        "Thank you for the laughter and joy 😊", "Grateful for your beautiful soul ✨",
+        "Thank you for being you — authentic and amazing 💫", "Grateful for every memory we share 🎈",
+        "Thank you for your strength and courage 💪", "Grateful for your unconditional love 💕"
+    ];
+    function generateGratitudeJar() {
+        const jar = document.getElementById('gratitudeJar');
+        jar.innerHTML = '';
+        gratitudes.forEach((g) => {
+            const heart = document.createElement('div');
+            heart.innerHTML = '<i class="fas fa-heart" style="font-size: 2rem; cursor: pointer; color: #FF8AAE;"></i>';
+            heart.style.cursor = 'pointer';
+            heart.onclick = () => {
+                alert(`💌 ${g}`);
+                canvasConfetti({ particleCount: 40, spread: 35 });
+            };
+            jar.appendChild(heart);
+        });
+    }
+
+    // ========== FINAL GIFT + WORKING FIREWORKS ==========
+    let revealed = false;
+    const giftTrigger = document.getElementById('giftBoxTrigger');
+    const hiddenMessageDiv = document.getElementById('hiddenMessage');
+    
+    giftTrigger.onclick = () => {
+        if (!revealed) {
+            hiddenMessageDiv.style.display = 'block';
+            revealed = true;
+            canvasConfetti({ particleCount: 400, spread: 100 });
+            startMusic();
+        } else {
+            hiddenMessageDiv.style.display = 'block';
+        }
+    };
+
+    // ========== FIREWORKS FUNCTION ==========
+    function launchMassiveFireworks() {
+        // First burst
+        canvasConfetti({
+            particleCount: 500,
+            spread: 180,
+            origin: { y: 0.5, x: 0.5 },
+            startVelocity: 25,
+            colors: ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#ff00ff', '#ff69b4']
+        });
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 400,
+                spread: 160,
+                origin: { y: 0.4, x: 0.3 },
+                startVelocity: 20,
+                colors: ['#ff69b4', '#ffb6c1', '#ff1493', '#ff69b4']
+            });
+        }, 200);
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 400,
+                spread: 160,
+                origin: { y: 0.4, x: 0.7 },
+                startVelocity: 20,
+                colors: ['#ffd700', '#ffaa00', '#ffcc44']
+            });
+        }, 400);
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 300,
+                spread: 140,
+                origin: { y: 0.2, x: 0.5 },
+                startVelocity: 18
+            });
+        }, 600);
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 300,
+                spread: 140,
+                origin: { y: 0.8, x: 0.5 },
+                startVelocity: 18
+            });
+        }, 800);
+        
+        for(let i = 0; i < 12; i++) {
+            setTimeout(() => {
+                canvasConfetti({
+                    particleCount: 80,
+                    spread: 100,
+                    origin: { y: 0.3 + Math.random() * 0.5, x: 0.2 + Math.random() * 0.6 },
+                    colors: ['#ff99cc', '#ffcc99', '#99ffcc', '#ff9999']
+                });
+            }, 1000 + (i * 200));
+        }
+        
+        setTimeout(() => {
+            canvasConfetti({
+                particleCount: 800,
+                spread: 200,
+                origin: { y: 0.5, x: 0.5 },
+                startVelocity: 30,
+                colors: ['#FFD700', '#FF69B4', '#FF1493', '#FF4500', '#FF6347', '#FFB6C1']
+            });
+        }, 3000);
+    }
+
+    const fireworksBtn = document.getElementById('fireworksBtn');
+    if (fireworksBtn) {
+        fireworksBtn.onclick = (e) => {
+            e.stopPropagation();
+            launchMassiveFireworks();
+            startMusic();
+            const msgDiv = document.querySelector('.final-message-text');
+            if (msgDiv) {
+                msgDiv.style.transition = 'transform 0.3s';
+                msgDiv.style.transform = 'scale(1.02)';
+                setTimeout(() => { msgDiv.style.transform = 'scale(1)'; }, 500);
+            }
+        };
+    }
+
+    // Initial floating elements
+    for(let i=0;i<15;i++) setTimeout(createFloating, i*150);
+    
+    // Add bounce animation
+    const styleTag = document.createElement('style');
+    styleTag.textContent = `@keyframes bounce { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-10px); } }`;
+    document.head.appendChild(styleTag);
+</script>
+</body>
+</html>
